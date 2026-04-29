@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isadora & Nathan — 15.05.2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf7f2;
+      --champagne: #d4b896;
+      --gold: #c9a96e;
+      --dark-gold: #a07840;
+      --brown: #5c3d2e;
+      --text: #2c1f14;
+      --muted: #8a7060;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 18px 40px;
+      display: flex; justify-content: center; gap: 40px;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201,169,110,0.3);
+      font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+      font-weight: 400;
+    }
+    nav a { color: var(--muted); text-decoration: none; transition: color .3s; }
+    nav a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: var(--warm-white);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(201,169,110,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 20% 20%, rgba(212,184,150,0.12) 0%, transparent 60%);
+    }
+    .flower-left, .flower-right {
+      position: absolute; bottom: 0; width: 340px; opacity: 0.55;
+      pointer-events: none;
+    }
+    .flower-left { left: -40px; transform: scaleX(-1); }
+    .flower-right { right: -40px; }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 60px 20px 40px;
+    }
+    .hero-date {
+      font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 28px; font-weight: 400;
+    }
+    .hero-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(64px, 12vw, 110px);
+      font-weight: 300; line-height: 0.9;
+      color: var(--brown);
+      animation: fadeUp 1.2s ease both;
+    }
+    .hero-names span { display: block; }
+    .hero-amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: clamp(40px, 7vw, 70px);
+      color: var(--gold); line-height: 1.2;
+      display: block;
+    }
+    .hero-sub {
+      margin-top: 32px;
+      font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--muted); font-weight: 300;
+    }
+    .divider {
+      width: 80px; height: 1px; background: var(--gold);
+      margin: 28px auto;
+    }
+
+    /* countdown */
+    .countdown {
+      display: flex; gap: 32px; justify-content: center;
+      margin-top: 8px;
+    }
+    .cd-box { text-align: center; }
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px; font-weight: 300; color: var(--brown);
+      line-height: 1;
+    }
+    .cd-label {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--muted); margin-top: 4px;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 90px 20px;
+      max-width: 860px; margin: 0 auto;
+    }
+    .section-tag {
+      font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--gold); text-align: center; margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 52px); font-weight: 300;
+      text-align: center; color: var(--brown);
+      margin-bottom: 16px; line-height: 1.15;
+    }
+    .section-sub {
+      text-align: center; color: var(--muted);
+      font-size: 14px; line-height: 1.8; max-width: 540px; margin: 0 auto 50px;
+    }
+
+    /* ── CRONOGRAMA ── */
+    .timeline {
+      position: relative; padding-left: 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 50%; top: 0; bottom: 0;
+      width: 1px; background: linear-gradient(to bottom, transparent, var(--champagne), transparent);
+      transform: translateX(-50%);
+    }
+    .tl-item {
+      display: flex; align-items: center; gap: 0;
+      margin-bottom: 44px; position: relative;
+    }
+    .tl-item:nth-child(odd) { flex-direction: row-reverse; }
+    .tl-content {
+      width: calc(50% - 32px);
+      background: white; border: 1px solid rgba(201,169,110,0.25);
+      border-radius: 2px; padding: 22px 26px;
+      box-shadow: 0 4px 24px rgba(92,61,46,0.06);
+    }
+    .tl-item:nth-child(odd) .tl-content { text-align: right; }
+    .tl-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--gold); border: 3px solid var(--cream);
+      box-shadow: 0 0 0 1px var(--gold);
+      position: absolute; left: 50%; transform: translateX(-50%);
+      z-index: 2; flex-shrink: 0;
+    }
+    .tl-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px; color: var(--gold); font-weight: 300;
+    }
+    .tl-title { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--brown); margin-top: 4px; }
+    .tl-desc { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+
+    /* ── LOCAL ── */
+    .venue-card {
+      background: white;
+      border: 1px solid rgba(201,169,110,0.25);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 4px 30px rgba(92,61,46,0.08);
+    }
+    .venue-info { padding: 36px 40px; }
+    .venue-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px; font-weight: 300; color: var(--brown);
+    }
+    .venue-address { color: var(--muted); font-size: 13px; margin-top: 8px; line-height: 1.6; }
+    .venue-note { font-size: 12px; color: var(--gold); margin-top: 12px; letter-spacing: 1px; }
+    .map-container {
+      width: 100%; height: 320px;
+      border-top: 1px solid rgba(201,169,110,0.2);
+    }
+    .map-container iframe { width: 100%; height: 100%; border: none; display: block; }
+    .btn-map {
+      display: inline-block; margin-top: 20px;
+      padding: 12px 30px;
+      background: var(--gold); color: white;
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      text-decoration: none; transition: background .3s;
+    }
+    .btn-map:hover { background: var(--dark-gold); }
+
+    /* ── HOSPEDAGEM ── */
+    .hotels-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .hotel-card {
+      background: white;
+      border: 1px solid rgba(201,169,110,0.2);
+      padding: 28px 26px;
+      position: relative; overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .hotel-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(92,61,46,0.12);
+    }
+    .hotel-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--champagne), var(--gold));
+    }
+    .hotel-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px; color: rgba(201,169,110,0.2);
+      position: absolute; top: 10px; right: 16px;
+      line-height: 1; font-weight: 300; pointer-events: none;
+    }
+    .hotel-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; color: var(--brown); font-weight: 400;
+    }
+    .hotel-addr { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.7; }
+    .hotel-badge {
+      display: inline-block; margin-top: 14px;
+      padding: 4px 12px; background: rgba(201,169,110,0.12);
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── PRESENTES ── */
+    .gifts-intro {
+      background: var(--brown); color: var(--champagne);
+      padding: 50px 40px; text-align: center; margin-bottom: 40px;
+    }
+    .gifts-intro .section-title { color: var(--champagne); margin-bottom: 12px; }
+    .gifts-intro p { font-size: 13px; line-height: 1.8; color: rgba(212,184,150,0.75); max-width: 520px; margin: 0 auto; }
+
+    .gifts-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .gift-card {
+      background: white; border: 1px solid rgba(201,169,110,0.2);
+      padding: 24px 20px; text-align: center;
+      transition: transform .3s;
+      cursor: default;
+    }
+    .gift-card:hover { transform: translateY(-3px); }
+    .gift-emoji { font-size: 36px; display: block; margin-bottom: 12px; }
+    .gift-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; color: var(--brown); font-weight: 400;
+    }
+    .gift-meme { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.6; font-style: italic; }
+
+    /* ── CONFIRM ── */
+    #confirmacao {
+      background: var(--warm-white);
+      text-align: center; padding: 90px 20px;
+    }
+    .confirm-box {
+      max-width: 500px; margin: 0 auto;
+      background: white; border: 1px solid rgba(201,169,110,0.2);
+      padding: 50px 40px;
+    }
+    .confirm-box input, .confirm-box select {
+      width: 100%; padding: 12px 16px; margin-bottom: 14px;
+      border: 1px solid rgba(201,169,110,0.3); background: var(--cream);
+      font-family: 'Jost', sans-serif; font-size: 13px; color: var(--text);
+      outline: none; transition: border .3s;
+    }
+    .confirm-box input:focus, .confirm-box select:focus {
+      border-color: var(--gold);
+    }
+    .btn-confirm {
+      width: 100%; padding: 14px;
+      background: var(--brown); color: var(--champagne);
+      border: none; font-family: 'Jost', sans-serif;
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      cursor: pointer; transition: background .3s;
+    }
+    .btn-confirm:hover { background: var(--dark-gold); }
+    .confirm-msg { display: none; margin-top: 20px; color: var(--gold); font-size: 13px; letter-spacing: 1px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown); color: rgba(212,184,150,0.6);
+      text-align: center; padding: 40px 20px;
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    }
+    footer strong { color: var(--champagne); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      nav { gap: 18px; font-size: 10px; padding: 14px 20px; flex-wrap: wrap; justify-content: center; }
+      .timeline::before { left: 16px; }
+      .tl-item, .tl-item:nth-child(odd) { flex-direction: row; padding-left: 40px; }
+      .tl-dot { left: 16px; }
+      .tl-content { width: 100%; }
+      .tl-item:nth-child(odd) .tl-content { text-align: left; }
+      .venue-info { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero">Início</a>
+  <a href="#cronograma">Cronograma</a>
+  <a href="#local">Local</a>
+  <a href="#hospedagem">Hospedagem</a>
+  <a href="#presentes">Presentes</a>
+  <a href="#confirmacao">Confirmação</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="max-width:100%; padding:0;">
+  <div class="hero-bg"></div>
+
+  <!-- SVG flores decorativas -->
+  <svg class="flower-right" viewBox="0 0 300 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="150" cy="480" rx="8" ry="80" fill="#c9a96e" opacity=".5"/>
+    <ellipse cx="150" cy="400" rx="60" ry="28" fill="#d4b896" opacity=".4" transform="rotate(-20 150 400)"/>
+    <ellipse cx="150" cy="400" rx="60" ry="28" fill="#d4b896" opacity=".4" transform="rotate(20 150 400)"/>
+    <ellipse cx="150" cy="400" rx="60" ry="28" fill="#c9a96e" opacity=".3" transform="rotate(60 150 400)"/>
+    <ellipse cx="150" cy="400" rx="60" ry="28" fill="#c9a96e" opacity=".3" transform="rotate(-60 150 400)"/>
+    <circle cx="150" cy="395" r="22" fill="#a07840" opacity=".5"/>
+    <ellipse cx="90" cy="320" rx="8" ry="60" fill="#c9a96e" opacity=".4" transform="rotate(-15 90 320)"/>
+    <ellipse cx="90" cy="260" rx="45" ry="22" fill="#d4b896" opacity=".3" transform="rotate(-20 90 260)"/>
+    <ellipse cx="90" cy="260" rx="45" ry="22" fill="#d4b896" opacity=".3" transform="rotate(30 90 260)"/>
+    <circle cx="90" cy="258" r="16" fill="#a07840" opacity=".45"/>
+    <ellipse cx="210" cy="280" rx="8" ry="55" fill="#c9a96e" opacity=".35" transform="rotate(10 210 280)"/>
+    <ellipse cx="210" cy="228" rx="42" ry="20" fill="#d4b896" opacity=".3" transform="rotate(10 210 228)"/>
+    <ellipse cx="210" cy="228" rx="42" ry="20" fill="#d4b896" opacity=".3" transform="rotate(-40 210 228)"/>
+    <circle cx="210" cy="225" r="14" fill="#a07840" opacity=".4"/>
+  </svg>
+  <svg class="flower-left" viewBox="0 0 300 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="150" cy="480" rx="8" ry="80" fill="#c9a96e" opacity=".5"/>
+    <ellipse cx="150" cy="400" rx="60" ry="28" fill="#d4b896" opacity=".4" transform="rotate(-20 150 400)"/>
+    <ellipse cx="150" cy="400" rx="60" ry="28" fill="#d4b896" opacity=".4" transform="rotate(20 150 400)"/>
+    <ellipse cx="150" cy="400" rx="60" ry="28" fill="#c9a96e" opacity=".3" transform="rotate(60 150 400)"/>
+    <ellipse cx="150" cy="400" rx="60" ry="28" fill="#c9a96e" opacity=".3" transform="rotate(-60 150 400)"/>
+    <circle cx="150" cy="395" r="22" fill="#a07840" opacity=".5"/>
+    <ellipse cx="90" cy="320" rx="8" ry="60" fill="#c9a96e" opacity=".4" transform="rotate(-15 90 320)"/>
+    <ellipse cx="90" cy="260" rx="45" ry="22" fill="#d4b896" opacity=".3" transform="rotate(-20 90 260)"/>
+    <ellipse cx="90" cy="260" rx="45" ry="22" fill="#d4b896" opacity=".3" transform="rotate(30 90 260)"/>
+    <circle cx="90" cy="258" r="16" fill="#a07840" opacity=".45"/>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-date">Sábado, 15 de Maio de 2027</p>
+    <div class="hero-names">
+      <span>Isadora</span>
+      <span class="hero-amp">&</span>
+      <span>Nathan</span>
+    </div>
+    <div class="divider"></div>
+    <p class="hero-sub">Fontana di Fiori · Cascavel, PR</p>
+    <div class="countdown" id="countdown" style="margin-top:36px;">
+      <div class="cd-box"><div class="cd-num" id="cd-days">—</div><div class="cd-label">Dias</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-hours">—</div><div class="cd-label">Horas</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-mins">—</div><div class="cd-label">Min</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-secs">—</div><div class="cd-label">Seg</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CRONOGRAMA -->
+<section id="cronograma">
+  <p class="section-tag fade-in">O Grande Dia</p>
+  <h2 class="section-title fade-in">Cronograma</h2>
+  <p class="section-sub fade-in">Cada momento foi pensado com muito carinho para vocês.</p>
+
+  <div class="timeline">
+    <div class="tl-item fade-in">
+      <div class="tl-content">
+        <div class="tl-time">17h00</div>
+        <div class="tl-title">Recepção dos Convidados</div>
+        <div class="tl-desc">As portas se abrem. Chegue com calma, acomode-se e prepare o coração.</div>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+    <div class="tl-item fade-in">
+      <div class="tl-content">
+        <div class="tl-time">17h30</div>
+        <div class="tl-title">Cerimônia</div>
+        <div class="tl-desc">O momento mais especial. Separe os lencinhos (e talvez o rímel à prova d'água).</div>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+    <div class="tl-item fade-in">
+      <div class="tl-content">
+        <div class="tl-time">19h00</div>
+        <div class="tl-title">Welcome Drinks</div>
+        <div class="tl-desc">Brinde, sorria, converse. O bar está aberto e a energia está alta.</div>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+    <div class="tl-item fade-in">
+      <div class="tl-content">
+        <div class="tl-time">21h00</div>
+        <div class="tl-title">Jantar</div>
+        <div class="tl-desc">Mesa posta, sabores incríveis. Aquele jantar que vai aparecer nos stories.</div>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+    <div class="tl-item fade-in">
+      <div class="tl-content">
+        <div class="tl-time">23h00</div>
+        <div class="tl-title">Baile</div>
+        <div class="tl-desc">A pista chama. Junte os sapatos confortáveis e vamos até o amanhecer.</div>
+      </div>
+      <div class="tl-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCAL -->
+<section id="local" style="max-width:100%; background: var(--warm-white); padding: 90px 20px;">
+  <div style="max-width:860px; margin:0 auto;">
+    <p class="section-tag fade-in">Como Chegar</p>
+    <h2 class="section-title fade-in">O Local</h2>
+    <p class="section-sub fade-in">Num recanto de sonho às margens de Cascavel, a Fontana di Fiori nos espera.</p>
+
+    <div class="venue-card fade-in">
+      <div class="venue-info">
+        <div class="venue-name">Fontana di Fiori Eventos</div>
+        <div class="venue-address">Estr. Rio da Paz, s/n — Diamante, Cascavel – PR, 85820-899</div>
+        <div class="venue-note">⚠ Atenção: o local tem cobertura de celular limitada. Salve o endereço offline antes de sair!</div>
+        <a class="btn-map" href="https://maps.google.com/?q=Fontana+di+Fiori+Eventos+Cascavel+PR" target="_blank">
+          Abrir no Google Maps
+        </a>
+      </div>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFM1S4&q=Fontana+di+Fiori+Eventos,Cascavel,PR,Brasil&zoom=14"
+          allowfullscreen loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOSPEDAGEM -->
+<section id="hospedagem">
+  <p class="section-tag fade-in">Onde Descansar</p>
+  <h2 class="section-title fade-in">Hospedagem</h2>
+  <p class="section-sub fade-in">Hotéis em Cascavel para você chegar descansado — e sair de pé depois do baile.</p>
+
+  <div class="hotels-grid">
+    <div class="hotel-card fade-in">
+      <div class="hotel-num">01</div>
+      <div class="hotel-name">Hotel Master Gold Express</div>
+      <div class="hotel-addr">Av. Carlos Gomes, 741 — Faculdade<br>Cascavel – PR, 85819-350</div>
+      <div class="hotel-badge">⭐ 4.5 · 1081 avaliações</div><br>
+      <a class="btn-map" style="font-size:10px; padding:8px 18px;" href="https://maps.google.com/?q=Hotel+Master+Gold+Express+Cascavel+PR" target="_blank">Ver no mapa</a>
+    </div>
+    <div class="hotel-card fade-in">
+      <div class="hotel-num">02</div>
+      <div class="hotel-name">Hotel Trevo Cascavel</div>
+      <div class="hotel-addr">R. Emílio Bautitz, s/n — Universitário<br>Cascavel – PR, 85819-160</div>
+      <div class="hotel-badge">⭐ 4.3 · 772 avaliações</div><br>
+      <a class="btn-map" style="font-size:10px; padding:8px 18px;" href="https://maps.google.com/?q=Hotel+Trevo+Cascavel+PR" target="_blank">Ver no mapa</a>
+    </div>
+    <div class="hotel-card fade-in">
+      <div class="hotel-num">03</div>
+      <div class="hotel-name">Hotel Plaza Garden</div>
+      <div class="hotel-addr">Av. Jaime Duarte Leal, 79 — Jardim Maria Luiza<br>Cascavel – PR, 85819-660</div>
+      <div class="hotel-badge">⭐ 4.7 · 509 avaliações</div><br>
+      <a class="btn-map" style="font-size:10px; padding:8px 18px;" href="https://maps.google.com/?q=Hotel+Plaza+Garden+Cascavel+PR" target="_blank">Ver no mapa</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENTES -->
+<section id="presentes" style="max-width:100%; padding: 0 0 90px; background: var(--warm-white);">
+  <div style="max-width:860px; margin:0 auto; padding:0 20px;">
+    <div class="gifts-intro fade-in">
+      <p class="section-tag" style="color:var(--champagne);">Lista de Presentes</p>
+      <h2 class="section-title" style="color:var(--champagne); font-size: clamp(28px,4vw,40px);">Precisamos de tudo. Mas tudo mesmo.</h2>
+      <p>Não queremos que você sofra escolhendo entre um jogo de panelas e uma toalha de rosto bordada.<br>Aqui vai nossa lista <em>honesta</em>.</p>
+    </div>
+
+    <div class="gifts-grid">
+      <div class="gift-card fade-in">
+        <span class="gift-emoji">✈️</span>
+        <div class="gift-title">Lua de Mel</div>
+        <div class="gift-meme">"Não precisamos de prato fundo. Precisamos de passagem." — nós dois, em uníssono.</div>
+      </div>
+      <div class="gift-card fade-in">
+        <span class="gift-emoji">🏠</span>
+        <div class="gift-title">Um Tijolinho</div>
+        <div class="gift-meme">Literalmente. Contribua com nossa futura casa. Cada PIX é um tijolinho no sonho.</div>
+      </div>
+      <div class="gift-card fade-in">
+        <span class="gift-emoji">🍕</span>
+        <div class="gift-title">Pizza Delivery</div>
+        <div class="gift-meme">"Em vez de conserto do casamento, que tal pizza às 23h?" — filosofia do casal.</div>
+      </div>
+      <div class="gift-card fade-in">
+        <span class="gift-emoji">📺</span>
+        <div class="gift-title">Netflix da Família</div>
+        <div class="gift-meme">Assine um mês extra pra nós. A gente fica devendo uma indicação de série.</div>
+      </div>
+      <div class="gift-card fade-in">
+        <span class="gift-emoji">🧘</span>
+        <div class="gift-title">Spa Day</div>
+        <div class="gift-meme">Porque depois de organizar casamento, a gente precisa de descanso com D maiúsculo.</div>
+      </div>
+      <div class="gift-card fade-in">
+        <span class="gift-emoji">🐶</span>
+        <div class="gift-title">Fundo Pet</div>
+        <div class="gift-meme">Não, não é um cachorro. É para o próximo brinquedo do cachorro que a gente já tem.</div>
+      </div>
+      <div class="gift-card fade-in">
+        <span class="gift-emoji">💸</span>
+        <div class="gift-title">Dinheiro Mesmo</div>
+        <div class="gift-meme">"Você não compra felicidade, mas pode pagar o financiamento dela." — sabedoria popular.</div>
+      </div>
+      <div class="gift-card fade-in">
+        <span class="gift-emoji">🍷</span>
+        <div class="gift-title">Adega Particular</div>
+        <div class="gift-meme">Uma garrafa boa para a noite de aniversário de 1 ano. Sabe como é. Prevenção.</div>
+      </div>
+      <div class="gift-card fade-in">
+        <span class="gift-emoji">🎮</span>
+        <div class="gift-title">Jogo do Console</div>
+        <div class="gift-meme">Tô no jogo da vida agora, mas às vezes bate saudade do Mario Kart.</div>
+      </div>
+    </div>
+
+    <p style="text-align:center; color:var(--muted); font-size:12px; margin-top:36px; letter-spacing:1px;">
+      Chave PIX para presentes em dinheiro: <strong style="color:var(--brown);">casamento.isadora.nathan@gmail.com</strong><br>
+      <em style="font-size:11px;">(Sim, você pode presentear com um emoji se quiser. Aceitamos amor em todas as moedas.)</em>
+    </p>
+  </div>
+</section>
+
+<!-- CONFIRMAÇÃO -->
+<section id="confirmacao" style="max-width:100%; padding:90px 20px; background:var(--cream);">
+  <div style="max-width:500px; margin:0 auto;">
+    <p class="section-tag fade-in">RSVP</p>
+    <h2 class="section-title fade-in">Confirme sua Presença</h2>
+    <p class="section-sub fade-in" style="margin-bottom:36px;">Confirme até <strong>01 de Abril de 2027</strong>.<br>Sua cadeira está reservada — mas a gente quer saber se você vem de verdade.</p>
+
+    <div class="confirm-box fade-in">
+      <input type="text" id="rsvp-name" placeholder="Seu nome completo" />
+      <input type="email" id="rsvp-email" placeholder="E-mail (para enviarmos mais informações)" />
+      <select id="rsvp-count">
+        <option value="">Quantas pessoas virão?</option>
+        <option>Só eu</option>
+        <option>2 pessoas</option>
+        <option>3 pessoas</option>
+        <option>4 pessoas</option>
+        <option>Mais de 4 (me liga, preciso de mesa maior)</option>
+      </select>
+      <input type="text" id="rsvp-diet" placeholder="Restrição alimentar? Diga aqui." />
+      <button class="btn-confirm" onclick="confirmRSVP()">Confirmar Presença</button>
+      <div class="confirm-msg" id="confirm-msg">
+        🎉 Que alegria! Te esperamos no dia 15/05/2027!
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Isadora & Nathan</strong></p>
+  <p style="margin-top:10px;">15 de Maio de 2027 · Fontana di Fiori · Cascavel, PR</p>
+  <p style="margin-top:8px; font-size:10px; opacity:.5;">Feito com amor (e muito café)</p>
+</footer>
+
+<script>
+  // COUNTDOWN
+  function updateCountdown() {
+    const wedding = new Date('2027-05-15T17:00:00');
+    const now = new Date();
+    const diff = wedding - now;
+    if (diff <= 0) {
+      document.getElementById('countdown').innerHTML = '<p style="font-family:Cormorant Garamond,serif;font-size:28px;color:var(--gold);">Hoje é o grande dia! 🎊</p>';
+      return;
+    }
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // SCROLL FADE
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // RSVP
+  function confirmRSVP() {
+    const name = document.getElementById('rsvp-name').value.trim();
+    const count = document.getElementById('rsvp-count').value;
+    if (!name || !count) { alert('Por favor, preencha ao menos seu nome e o número de convidados.'); return; }
+    const msg = document.getElementById('confirm-msg');
+    msg.style.display = 'block';
+    msg.innerHTML = `🎉 Que alegria, <strong>${name}</strong>! Te esperamos no dia 15/05/2027!`;
+    document.querySelector('.btn-confirm').disabled = true;
+    document.querySelector('.btn-confirm').style.opacity = '0.5';
+  }
+</script>
+
+</body>
+</html>
